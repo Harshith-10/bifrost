@@ -1,0 +1,16 @@
+[Unit]
+Description=Bifrost SSH Tunnel
+After=network.target
+
+[Service]
+Type=simple
+User=root
+# Ensure the path points to your compiled binary or installed location
+# You must copy the binary to /usr/local/bin/bifrost-d or update this path.
+ExecStart=/usr/local/bin/bifrost-d --key-path /etc/bifrost/secret.key --token "Z07y+mxq8b82dMPcoKY1kIJKY3AvS9XgG0UlEJNhLkE="
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+f
